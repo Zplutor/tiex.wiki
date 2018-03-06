@@ -23,6 +23,8 @@ A condition is represented by a pair of brackets, which include two boundaries, 
 
 The boundary on the left is a backward boundary before referenced time, and the boundary on the right is a forward boundary after referenced time. The condition is satisfied if formatted time is in the range between backward boundary and forward boundary. As the picture shows below:
 
+![](Syntax-0.png)
+
 ## Boundary
 ```
 Boundary := ( <Value> <Round> <Unit> ) | "*" | "0" 
@@ -60,7 +62,11 @@ This part indicates the time unit of boundary. It can be values listed below:
 
 Here is an example to explain how a boundary represents. Suppose that the referenced time is `00:30`, then a no rounded boundary `1~h` means `01:30`, and `-1~h` means `23:30`, as the picture shows below:
 
+![](Syntax-1.png)
+
 Then a rounded boundary `1.h` means `01:00`, and `-1.h` means `23:00`, as the picture shows below:
+
+![](Syntax-2.png)
 
 In addition, boundary also supports two special representations: infinite boundary and zero boundary.
 
