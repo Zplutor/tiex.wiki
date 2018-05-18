@@ -12,7 +12,7 @@ std::time_t formatted_time = std::time(nullptr);
 
 //Define a locale that returns custom weekday text.
 tiex::Locale locale;
-locale.get_weekday = [](int weekday, bool abbreviated) {
+locale.get_weekday = [](int weekday, const tiex::WeekdayOptions& options) {
     switch (weekday) {
     case 0: return TIEX_STRING("周日");
     case 1: return TIEX_STRING("周一");
@@ -30,6 +30,6 @@ locale.get_weekday = [](int weekday, bool abbreviated) {
 auto text = formatter.Format(referenced_time, formatted_time, locale);
 ```
 
-As you can see, the output of `%A` is overrode by the return value of a function object specified in `tiex::Locale::get_weekday` field. Similarly, `%a` would be overrode by this field as well, except that argument `abbreviated` is set to true. If this field is null, no specifier would be overrode.
+As you can see, the output of `%A` is overrode by the return value of a function object specified in `tiex::Locale::get_weekday` field. Similarly, `%a` would be overrode by this field as well, except that the argument `options` has difference value. If this field is null, no specifier would be overrode.
 
 More standard specifiers can be overrode in the future.  Please refer to the definition of `tiex::Locale` for a latest list.
