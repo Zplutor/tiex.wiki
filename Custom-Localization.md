@@ -3,7 +3,7 @@ By default, tiex uses the localization mechanism provided by the standard librar
 In such case, you can pass an additional `tiex::Locale` argument while calling `Format` method. For example:
 ```cpp
 //Create a formatter that output weekday for any formatted time.
-tiex::Formatter formatter = tiex::Formatter::Create(TIEX_STRING("[*, *]{%A}")); 
+tiex::Formatter formatter = tiex::Formatter::Create("[*, *]{%A}"); 
 
 //Referenced time and formatted time are trivial in this example, 
 //just specify the current time. 
@@ -14,14 +14,14 @@ std::time_t formatted_time = std::time(nullptr);
 tiex::Locale locale;
 locale.get_weekday = [](int weekday, const tiex::WeekdayOptions& options) {
     switch (weekday) {
-    case 0: return TIEX_STRING("周日");
-    case 1: return TIEX_STRING("周一");
-    case 2: return TIEX_STRING("周二");
-    case 3: return TIEX_STRING("周三");
-    case 4: return TIEX_STRING("周四");
-    case 5: return TIEX_STRING("周五");
-    case 6: return TIEX_STRING("周六");
-    default: return TIEX_STRING("");
+    case 0: return "周日";
+    case 1: return "周一";
+    case 2: return "周二";
+    case 3: return "周三";
+    case 4: return "周四";
+    case 5: return "周五";
+    case 6: return "周六";
+    default: return "";
     }
 };
 
